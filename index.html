@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090719"><meta name="description" content="Project Rising, jeu d'action-aventure et de combat.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css">
+<title>PROJECT RISING</title></head><body>
+<div class="scanlines"></div><header class="topbar">
+<img class="logo" src="logo.png" alt="Project Rising">
+<div class="player-card"><b id="playerName">KYVAR</b><span>NIVEAU <b id="level">1</b> · <b id="xp">0</b> XP</span></div>
+<div class="wallet">◆ <b id="coins">0</b></div>
+<button class="icon-btn" data-screen="settings" aria-label="Paramètres">⚙</button></header>
+<main>
+<section id="home" class="screen active">
+<div class="hero">
+<div class="hero-copy"><p class="eyebrow">UN QUARTIER. UNE GUERRE. TA LÉGENDE.</p><h1>PROJECT<br><em>RISING</em></h1>
+<p class="intro">La ville est tombée entre les mains des gangs. Reprends les rues, découvre la vérité et forge ton nom.</p>
+<button class="primary big" id="continueBtn">▶ CONTINUER</button><button class="secondary" id="newGameBtn">NOUVELLE PARTIE</button>
+<div class="menu-links"><button data-screen="quests">QUÊTES</button><button data-screen="fighter">PERSONNAGE</button><button data-screen="multiplayer">EN LIGNE</button><button data-screen="settings">PARAMÈTRES</button></div>
+</div><div class="hero-image"><img src="key-art.jpg" alt="Combattants dans une ville nocturne"><div class="image-tag">LA RUE N'APPARTIENT À PERSONNE.</div></div></div>
+<div class="bottom-strip"><span>COMBAT EN TEMPS RÉEL</span><span>3 DISTRICTS · 3 BOSS</span><span>PROGRESSION SAUVEGARDÉE</span></div>
+</section>
+<section id="game" class="screen game-screen">
+<div class="hud-top"><button id="exitGame">← MENU</button><div class="mission-title"><b id="districtTitle">DISTRICT 01</b><small id="missionTitle">LES PREMIERS PAS</small></div>
+<div class="stat"><small>VIE</small><div class="meter"><i id="hpBar"></i></div><b id="hpText">100</b></div><div class="stat"><small>ÉNERGIE</small><div class="meter blue"><i id="energyBar"></i></div><b id="energyText">100</b></div>
+<div class="stat"><small>ENNEMIS</small><b id="enemyCount">0</b></div></div>
+<canvas id="world" width="960" height="540"></canvas>
+<div class="game-info"><span id="objective">Objectif : avance dans le quartier.</span><span id="gameMessage">Q/D ou flèches : bouger · J : frapper · K : spécial</span></div>
+<div class="touch-controls"><div class="touch-group"><button data-control="left">◀</button><button data-control="right">▶</button></div><div class="touch-group"><button data-control="jump">↟</button><button data-control="attack" class="attack-btn">✊</button><button data-control="special" class="special-btn">✦</button></div></div>
+<div id="resultModal" class="modal hidden"><div class="modal-card"><p class="eyebrow" id="resultEyebrow">MISSION TERMINÉE</p><h2 id="resultTitle">VICTOIRE</h2><p id="resultText"></p><button id="resultAction" class="primary">CONTINUER</button></div></div>
+</section>
+<section id="quests" class="screen panel"><button class="back" data-screen="home">← RETOUR</button><p class="eyebrow">OBJECTIFS ET RÉCOMPENSES</p><h2>QUÊTES</h2><div id="questList"></div></section>
+<section id="fighter" class="screen panel"><button class="back" data-screen="home">← RETOUR</button><p class="eyebrow">TON COMBATTANT</p><h2>PERSONNAGE</h2><div class="fighter-card"><div class="fighter-avatar">拳</div><div><h3>JAX — LE RESCAPÉ</h3><p>Un combattant de rue rapide, équilibré et déterminé.</p><p id="fighterStats">Niveau 1 · Force 10 · Vitalité 100</p></div></div><h3>COMPÉTENCES</h3><div id="skillList"></div></section>
+<section id="settings" class="screen panel"><button class="back" data-screen="home">← RETOUR</button><p class="eyebrow">CONFIGURATION</p><h2>PARAMÈTRES</h2><label>Pseudonyme<input id="nameInput" maxlength="16" value="KYVAR"></label><label>Volume<input id="volume" type="range" min="0" max="100" value="60"></label><label class="toggle"><input type="checkbox" id="reducedMotion"> Réduire les effets visuels</label><button id="saveSettings" class="primary">ENREGISTRER</button><button id="resetSave" class="danger">EFFACER LA SAUVEGARDE</button></section>
+<section id="multiplayer" class="screen panel"><button class="back" data-screen="home">← RETOUR</button><p class="eyebrow">JOUE AVEC D'AUTRES COMBATTANTS</p><h2>EN LIGNE</h2><p>Connecte-toi à un serveur de jeu pour rejoindre la salle publique.</p><label>Adresse du serveur WebSocket<input id="serverAddress" value="" placeholder="wss://ton-serveur.exemple.com"></label><button id="connectOnline" class="primary">SE CONNECTER</button><p id="onlineStatus">Hors ligne</p><div id="onlinePlayers"></div><p class="note">La salle permet la présence et l'échange d'actions. La campagne solo reste indépendante. Le combat coopératif synchronisé n'est pas encore certifié.</p></section>
+</main><footer>PROJECT RISING · BUILD 1.1.0 · CRÉATION ORIGINALE</footer>
+<script src="game.js"></script><script src="app.js"></script></body></html>
